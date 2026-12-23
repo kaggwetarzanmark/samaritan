@@ -1,0 +1,19 @@
+---
+---
+<header id="nav"><a href="/" aria-label="Samaria Inn home"><img src="/images/samaria-logo.png" alt="Samaria Inn"></a><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"><a href="/">Home</a><a href="/accommodation/">Accommodation</a><a href="/amenities/">Amenities</a><a href="/about-us/">About Us</a><a href="/gallery/">Gallery</a><a href="/contact/">Contact</a><a class="btn b" href="/#book">BOOK NOW</a></nav></header>
+<script>
+const nav = document.querySelector('#nav');
+const burger = document.querySelector('#burger');
+const menu = document.querySelector('#menu');
+const updateHeader = () => nav?.classList.toggle('solid', window.scrollY > 40);
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+burger?.addEventListener('click', () => {
+  const open = menu?.classList.toggle('open') ?? false;
+  burger.setAttribute('aria-expanded', String(open));
+});
+menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+  menu.classList.remove('open');
+  burger?.setAttribute('aria-expanded', 'false');
+}));
+</script>
